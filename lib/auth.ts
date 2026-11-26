@@ -60,3 +60,11 @@ export async function usuarioActual() {
 
   return sesion.usuario;
 }
+
+// Autorización real (no solo ocultar en la interfaz): usar en páginas Y en
+// rutas de API antes de leer/escribir contenido restringido por rol.
+export async function requerirRol(rolesPermitidos: string[]) {
+  const usuario = await usuarioActual();
+  if (!usuario || !rolesPermitidos.includes(usuario.rol)) return null;
+  return usuario;
+}

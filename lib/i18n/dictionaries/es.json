@@ -124,14 +124,39 @@
     "texto": "Inicia sesión para ver notificaciones de nuevas oportunidades para la Cátedra.",
     "bienvenida": "Hola",
     "tuRol": "Tu rol",
-    "sinNotificaciones": "No hay notificaciones nuevas por ahora."
+    "sinNotificaciones": "No hay notificaciones nuevas por ahora.",
+    "irPanel": "Panel de contenido (editor/admin)",
+    "irUsuarios": "Gestión de usuarios (admin)"
   },
   "auth": {
     "campoEmail": "Correo",
     "campoPassword": "Contraseña",
     "entrar": "Entrar",
     "salir": "Cerrar sesión",
-    "error": "Correo o contraseña incorrectos"
+    "error": "Correo o contraseña incorrectos",
+    "noAutorizado": "No tienes permiso para ver esta página."
+  },
+  "panel": {
+    "titulo": "Panel de contenido",
+    "texto": "Publica una noticia o convocatoria en el blog.",
+    "campoTitulo": "Título",
+    "campoTipo": "Tipo",
+    "opcionNoticia": "Noticia",
+    "opcionConvocatoria": "Convocatoria",
+    "campoContenido": "Contenido",
+    "campoFecha": "Fecha (opcional)",
+    "publicar": "Publicar",
+    "exito": "Publicado correctamente.",
+    "error": "No se pudo publicar."
+  },
+  "gestionUsuarios": {
+    "titulo": "Gestión de usuarios",
+    "texto": "Cambia el rol de cada miembro de la Cátedra.",
+    "columnaNombre": "Nombre",
+    "columnaEmail": "Correo",
+    "columnaRol": "Rol",
+    "guardar": "Guardar",
+    "actualizado": "Actualizado."
   },
   "footer": {
     "redesSociales": "Redes sociales",

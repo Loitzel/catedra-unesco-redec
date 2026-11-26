@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { toLocale, type Locale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/getDictionary";
 import { usuarioActual } from "@/lib/auth";
@@ -12,6 +13,7 @@ export default async function Miembros({
   const locale = toLocale(localeParam);
   const dict = getDictionary(locale);
   const usuario = await usuarioActual();
+  const base = `/${locale}/miembros`;
 
   return (
     <section className="contenedor">
@@ -25,6 +27,18 @@ export default async function Miembros({
           <div className="tarjeta">
             <p>{dict.miembros.sinNotificaciones}</p>
           </div>
+          <p>
+            {(usuario.rol === "admin" || usuario.rol === "editor") && (
+              <Link href={`${base}/panel`} className="boton secundario">
+                {dict.miembros.irPanel}
+              </Link>
+            )}{" "}
+            {usuario.rol === "admin" && (
+              <Link href={`${base}/usuarios`} className="boton secundario">
+                {dict.miembros.irUsuarios}
+              </Link>
+            )}
+          </p>
         </>
       ) : (
         <>

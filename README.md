@@ -63,10 +63,24 @@ pasa de mostrar el formulario de login a mostrar el espacio de notificaciones
 | admin@ejemplo.org | admin123 | admin |
 | editor@ejemplo.org | editor123 | editor |
 
-Lo que el login **no** hace todavía: no hay restricción de permisos por rol
-en ninguna página o API (todo usuario autenticado ve lo mismo en `/miembros`),
-no hay registro de nuevos usuarios desde la interfaz (se crean por seed o
-Prisma Studio), ni recuperación de contraseña.
+### Permisos por rol (ya aplicados, no solo en la interfaz)
+
+`lib/auth.ts` expone `requerirRol(roles)`, usado tanto en páginas como en
+rutas de API — la autorización se verifica en el servidor, no ocultando
+botones en el cliente:
+
+| Quién | Puede |
+|---|---|
+| **admin** | Todo lo de editor, + `/miembros/usuarios`: ver todos los miembros y cambiar su rol (`PATCH /api/usuarios/{id}`) |
+| **editor** | `/miembros/panel`: publicar noticias/convocatorias en el blog (`POST /api/noticias`) |
+| **miembro** | Solo `/miembros` (bienvenida + notificaciones, aún placeholder) |
+
+Probado con curl: un editor recibe `403` al intentar `PATCH /api/usuarios/{id}`
+aunque conozca la URL, y `/miembros/usuarios` le muestra "no autorizado" en
+vez de la tabla — la restricción no depende de que la interfaz oculte el enlace.
+
+Lo que el login **todavía no** hace: no hay registro de nuevos usuarios desde
+la interfaz (se crean por seed o Prisma Studio), ni recuperación de contraseña.
 
 ## Pendiente (bloqueado hasta que el equipo responda o decida)
 
@@ -74,8 +88,9 @@ Prisma Studio), ni recuperación de contraseña.
 - Texto oficial de identidad institucional y descripción de la Cátedra
 - Datos reales del equipo, publicaciones y noticias
 - Notificaciones reales de oportunidades en `/miembros` (hoy es un placeholder)
-- Restricción de permisos por rol en contenido/API (admin/editor vs. miembro)
 - Registro de nuevos usuarios y recuperación de contraseña
+- Panel de edición para publicaciones, eventos, certificados y glosario (hoy
+  solo hay panel de creación para noticias/convocatorias)
 - Almacenamiento de adjuntos de "Propuesta de colaboración" (hoy solo se
   guarda el nombre del archivo, no el archivo en sí)
 - Proveedor de email para el envío real del boletín mensual

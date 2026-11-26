@@ -124,14 +124,39 @@
     "texto": "Log in to see notifications of new opportunities for the Chair.",
     "bienvenida": "Hi",
     "tuRol": "Your role",
-    "sinNotificaciones": "No new notifications right now."
+    "sinNotificaciones": "No new notifications right now.",
+    "irPanel": "Content panel (editor/admin)",
+    "irUsuarios": "User management (admin)"
   },
   "auth": {
     "campoEmail": "Email",
     "campoPassword": "Password",
     "entrar": "Log in",
     "salir": "Log out",
-    "error": "Incorrect email or password"
+    "error": "Incorrect email or password",
+    "noAutorizado": "You don't have permission to view this page."
+  },
+  "panel": {
+    "titulo": "Content panel",
+    "texto": "Publish a news item or call on the blog.",
+    "campoTitulo": "Title",
+    "campoTipo": "Type",
+    "opcionNoticia": "News",
+    "opcionConvocatoria": "Call",
+    "campoContenido": "Content",
+    "campoFecha": "Date (optional)",
+    "publicar": "Publish",
+    "exito": "Published successfully.",
+    "error": "Could not publish."
+  },
+  "gestionUsuarios": {
+    "titulo": "User management",
+    "texto": "Change the role of each Chair member.",
+    "columnaNombre": "Name",
+    "columnaEmail": "Email",
+    "columnaRol": "Role",
+    "guardar": "Save",
+    "actualizado": "Updated."
   },
   "footer": {
     "redesSociales": "Social media",
