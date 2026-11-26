@@ -16,10 +16,33 @@ libremente páginas, modelos y textos cuando confirmen sus decisiones.
 
 ```bash
 npm install
+cp .env.example .env       # IMPRESCINDIBLE: .env no está en el repo (.gitignore);
+                            # sin este paso, prisma migrate falla con
+                            # "Environment variable not found: DATABASE_URL"
 npx prisma migrate dev     # crea db/custom.db y las tablas
 npx prisma db seed         # datos de ejemplo (usuarios, indicadores, 1 noticia)
 npm run dev                # http://localhost:3000 (redirige a /es o /en)
 ```
+
+## Cómo verificar que todo funciona
+
+Con el servidor corriendo en `http://localhost:3000`:
+
+1. **Navegación pública**: visita `/es` y `/en`, cambia de idioma con el
+   selector del header, activa el modo bajo consumo de datos
+2. **Formularios públicos**: envía el formulario de `/contacto` y la
+   suscripción de newsletter en la sección "Únete" del inicio
+3. **Login**: entra a `/miembros` e inicia sesión con una de las
+   credenciales de prueba de abajo — el header debe mostrar tu nombre y rol
+4. **Permisos por rol**:
+   - con `editor@ejemplo.org` → `/miembros/panel` debe dejarte publicar
+     noticias/eventos/publicaciones/glosario/retos, pero `/miembros/usuarios`
+     debe mostrar "no tienes permiso"
+   - con `admin@ejemplo.org` → además de lo anterior, `/miembros/usuarios`
+     debe mostrar la tabla de miembros y dejarte cambiar roles, y el panel
+     debe mostrar también la sección de Certificados
+5. **Certificados**: tras emitir uno como admin, busca su código en
+   `/certificados` — debe aparecer en el buscador público
 
 ## Qué incluye
 
