@@ -6,8 +6,9 @@
 //
 // Pendiente de confirmar por el equipo antes de producción:
 // - mapa del sitio y roles definitivos (esto es un borrador de partida)
-// - si habrá autenticación real de miembros (por ahora el rol vive en el
-//   modelo Usuario pero no hay login implementado)
+// - login y sesiones son una implementación mínima propia (scrypt + token
+//   de sesión en DB, sin dependencias externas); evaluar si el equipo
+//   prefiere un proveedor de identidad institucional antes de producción.
 
 generator client {
   provider = "prisma-client-js"
@@ -19,11 +20,23 @@ datasource db {
 }
 
 model Usuario {
-  id        Int      @id @default(autoincrement())
-  nombre    String
-  email     String   @unique
-  rol       String   @default("miembro") // admin | editor | miembro
-  grupo     String? // equipo de trabajo al que pertenece (sección /equipo)
+  id           Int      @id @default(autoincrement())
+  nombre       String
+  email        String   @unique
+  passwordHash String? // null hasta que el usuario tenga contraseña asignada
+  rol          String   @default("miembro") // admin | editor | miembro
+  grupo        String? // equipo de trabajo al que pertenece (sección /equipo)
+  createdAt    DateTime @default(now())
+  sesiones     Sesion[]
+}
+
+// Sesión de login simple: token aleatorio guardado en una cookie httpOnly,
+// validado contra esta tabla. Sin dependencias externas (no NextAuth/JWT).
+model Sesion {
+  id        String   @id
+  usuarioId Int
+  usuario   Usuario  @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+  expiraEn  DateTime
   createdAt DateTime @default(now())
 }
 

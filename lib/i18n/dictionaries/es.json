@@ -121,7 +121,17 @@
   },
   "miembros": {
     "titulo": "Área de miembros",
-    "texto": "El inicio de sesión para miembros de la Cátedra está pendiente de implementar. Aquí se mostrarán notificaciones de nuevas oportunidades."
+    "texto": "Inicia sesión para ver notificaciones de nuevas oportunidades para la Cátedra.",
+    "bienvenida": "Hola",
+    "tuRol": "Tu rol",
+    "sinNotificaciones": "No hay notificaciones nuevas por ahora."
+  },
+  "auth": {
+    "campoEmail": "Correo",
+    "campoPassword": "Contraseña",
+    "entrar": "Entrar",
+    "salir": "Cerrar sesión",
+    "error": "Correo o contraseña incorrectos"
   },
   "footer": {
     "redesSociales": "Redes sociales",

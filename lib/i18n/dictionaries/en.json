@@ -121,7 +121,17 @@
   },
   "miembros": {
     "titulo": "Members area",
-    "texto": "Login for Chair members is still to be implemented. This page will show notifications of new opportunities."
+    "texto": "Log in to see notifications of new opportunities for the Chair.",
+    "bienvenida": "Hi",
+    "tuRol": "Your role",
+    "sinNotificaciones": "No new notifications right now."
+  },
+  "auth": {
+    "campoEmail": "Email",
+    "campoPassword": "Password",
+    "entrar": "Log in",
+    "salir": "Log out",
+    "error": "Incorrect email or password"
   },
   "footer": {
     "redesSociales": "Social media",

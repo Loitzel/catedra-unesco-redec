@@ -3,8 +3,17 @@ import type { Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/getDictionary";
 import LangSwitcher from "./LangSwitcher";
 import DataSaverToggle from "./DataSaverToggle";
+import LogoutButton from "./LogoutButton";
 
-export default function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
+export default function Header({
+  locale,
+  dict,
+  usuario,
+}: {
+  locale: Locale;
+  dict: Dictionary;
+  usuario: { nombre: string; rol: string } | null;
+}) {
   const base = `/${locale}`;
   const enlaces: Array<[string, string]> = [
     [dict.nav.sobreNosotros, "sobre-nosotros"],
@@ -36,6 +45,18 @@ export default function Header({ locale, dict }: { locale: Locale; dict: Diction
         <div className="controles">
           <DataSaverToggle etiqueta={dict.dataSaver.label} />
           <LangSwitcher locale={locale} />
+          {usuario ? (
+            <>
+              <Link href={`${base}/miembros`}>
+                {dict.miembros.bienvenida}, {usuario.nombre}
+              </Link>
+              <LogoutButton etiqueta={dict.auth.salir} />
+            </>
+          ) : (
+            <Link href={`${base}/miembros`} className="boton secundario">
+              {dict.nav.miembros}
+            </Link>
+          )}
         </div>
       </div>
     </header>

@@ -45,18 +45,37 @@ npm run dev                # http://localhost:3000 (redirige a /es o /en)
 - **Gobernanza ética de datos** (`/privacidad`) con texto base, pendiente de
   validación legal/institucional.
 
-## Roles (borrador, ver prioridades acordadas)
+## Roles y login (borrador, ver prioridades acordadas)
 
-El campo `Usuario.rol` admite `admin | editor | miembro` con los permisos
-propuestos en la fase de planificación. **No hay autenticación implementada
-todavía** — el login de miembros (`/miembros`) está marcado como pendiente.
+El campo `Usuario.rol` admite `admin | editor | miembro`. Ya hay **login real**
+(`/miembros`): autenticación mínima propia con `scrypt` (sin NextAuth ni JWT)
+y sesiones guardadas en la tabla `Sesion`, con cookie httpOnly (`lib/auth.ts`,
+`app/api/auth/login`, `app/api/auth/logout`). Con sesión activa, el header
+muestra el nombre y rol del usuario y un botón para cerrar sesión; `/miembros`
+pasa de mostrar el formulario de login a mostrar el espacio de notificaciones
+(hoy un placeholder, ver pendientes).
+
+**Credenciales de prueba (solo desarrollo local, creadas por `prisma/seed.js`
+— cambiar o eliminar antes de cualquier despliegue real):**
+
+| Email | Contraseña | Rol |
+|---|---|---|
+| admin@ejemplo.org | admin123 | admin |
+| editor@ejemplo.org | editor123 | editor |
+
+Lo que el login **no** hace todavía: no hay restricción de permisos por rol
+en ninguna página o API (todo usuario autenticado ve lo mismo en `/miembros`),
+no hay registro de nuevos usuarios desde la interfaz (se crean por seed o
+Prisma Studio), ni recuperación de contraseña.
 
 ## Pendiente (bloqueado hasta que el equipo responda o decida)
 
 - Confirmación/ajuste del mapa del sitio y los roles
 - Texto oficial de identidad institucional y descripción de la Cátedra
 - Datos reales del equipo, publicaciones y noticias
-- Autenticación real de miembros + notificaciones de oportunidades
+- Notificaciones reales de oportunidades en `/miembros` (hoy es un placeholder)
+- Restricción de permisos por rol en contenido/API (admin/editor vs. miembro)
+- Registro de nuevos usuarios y recuperación de contraseña
 - Almacenamiento de adjuntos de "Propuesta de colaboración" (hoy solo se
   guarda el nombre del archivo, no el archivo en sí)
 - Proveedor de email para el envío real del boletín mensual
