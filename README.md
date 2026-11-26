@@ -71,8 +71,8 @@ botones en el cliente:
 
 | Quién | Puede |
 |---|---|
-| **admin** | Todo lo de editor, + `/miembros/usuarios`: ver todos los miembros y cambiar su rol (`PATCH /api/usuarios/{id}`) |
-| **editor** | `/miembros/panel`: publicar noticias/convocatorias (`POST /api/noticias`), eventos (`POST /api/eventos`) y publicaciones (`POST /api/publicaciones`) |
+| **admin** | Todo lo de editor, + emitir certificados (`POST /api/certificados` — código de verificación generado por el servidor, nunca por quien lo emite) y `/miembros/usuarios`: ver todos los miembros y cambiar su rol (`PATCH /api/usuarios/{id}`) |
+| **editor** | `/miembros/panel`: publicar noticias/convocatorias, eventos, publicaciones, glosario y retos circulares (`POST /api/{noticias,eventos,publicaciones,glosario,retos}`) |
 | **miembro** | Solo `/miembros` (bienvenida + notificaciones, aún placeholder) |
 
 Probado con curl: un editor recibe `403` al intentar `PATCH /api/usuarios/{id}`
@@ -89,9 +89,9 @@ la interfaz (se crean por seed o Prisma Studio), ni recuperación de contraseña
 - Datos reales del equipo, publicaciones y noticias
 - Notificaciones reales de oportunidades en `/miembros` (hoy es un placeholder)
 - Registro de nuevos usuarios y recuperación de contraseña
-- Panel de creación para certificados, glosario y retos (hoy cubre
-  noticias/convocatorias, eventos y publicaciones); tampoco hay edición ni
-  borrado desde la interfaz, solo creación
+- No hay edición ni borrado desde la interfaz para ningún tipo de contenido,
+  solo creación (panel cubre las 7 interfaces del kit excepto Usuarios, que
+  se gestiona aparte en `/miembros/usuarios`)
 - Almacenamiento de adjuntos de "Propuesta de colaboración" (hoy solo se
   guarda el nombre del archivo, no el archivo en sí)
 - Proveedor de email para el envío real del boletín mensual

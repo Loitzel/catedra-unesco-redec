@@ -4,6 +4,9 @@ import { requerirRol } from "@/lib/auth";
 import NoticiaForm from "../../components/NoticiaForm";
 import EventoForm from "../../components/EventoForm";
 import PublicacionForm from "../../components/PublicacionForm";
+import CertificadoForm from "../../components/CertificadoForm";
+import GlosarioForm from "../../components/GlosarioForm";
+import RetoForm from "../../components/RetoForm";
 
 export default async function Panel({
   params,
@@ -37,6 +40,19 @@ export default async function Panel({
 
       <h2>{dict.panel.seccionPublicaciones}</h2>
       <PublicacionForm dict={dict} />
+
+      <h2>{dict.panel.seccionGlosario}</h2>
+      <GlosarioForm dict={dict} />
+
+      <h2>{dict.panel.seccionRetos}</h2>
+      <RetoForm dict={dict} />
+
+      {usuario.rol === "admin" && (
+        <>
+          <h2>{dict.panel.seccionCertificados}</h2>
+          <CertificadoForm dict={dict} />
+        </>
+      )}
     </section>
   );
 }
