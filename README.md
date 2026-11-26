@@ -72,7 +72,7 @@ botones en el cliente:
 | Quién | Puede |
 |---|---|
 | **admin** | Todo lo de editor, + `/miembros/usuarios`: ver todos los miembros y cambiar su rol (`PATCH /api/usuarios/{id}`) |
-| **editor** | `/miembros/panel`: publicar noticias/convocatorias en el blog (`POST /api/noticias`) |
+| **editor** | `/miembros/panel`: publicar noticias/convocatorias (`POST /api/noticias`), eventos (`POST /api/eventos`) y publicaciones (`POST /api/publicaciones`) |
 | **miembro** | Solo `/miembros` (bienvenida + notificaciones, aún placeholder) |
 
 Probado con curl: un editor recibe `403` al intentar `PATCH /api/usuarios/{id}`
@@ -89,8 +89,9 @@ la interfaz (se crean por seed o Prisma Studio), ni recuperación de contraseña
 - Datos reales del equipo, publicaciones y noticias
 - Notificaciones reales de oportunidades en `/miembros` (hoy es un placeholder)
 - Registro de nuevos usuarios y recuperación de contraseña
-- Panel de edición para publicaciones, eventos, certificados y glosario (hoy
-  solo hay panel de creación para noticias/convocatorias)
+- Panel de creación para certificados, glosario y retos (hoy cubre
+  noticias/convocatorias, eventos y publicaciones); tampoco hay edición ni
+  borrado desde la interfaz, solo creación
 - Almacenamiento de adjuntos de "Propuesta de colaboración" (hoy solo se
   guarda el nombre del archivo, no el archivo en sí)
 - Proveedor de email para el envío real del boletín mensual
