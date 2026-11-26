@@ -1,0 +1,131 @@
+{
+  "nav": {
+    "inicio": "Inicio",
+    "sobreNosotros": "Sobre nosotros",
+    "equipo": "Equipo",
+    "publicaciones": "Publicaciones",
+    "blog": "Blog",
+    "eventos": "Eventos",
+    "impacto": "Impacto",
+    "certificados": "Certificados",
+    "glosario": "Glosario",
+    "retos": "Retos",
+    "colaborar": "Colaborar",
+    "contacto": "Contacto",
+    "miembros": "Miembros"
+  },
+  "dataSaver": {
+    "label": "Modo bajo consumo",
+    "activo": "Modo bajo consumo activado: imágenes y videos reducidos."
+  },
+  "home": {
+    "heroTitulo": "Cátedra UNESCO de Economía Circular",
+    "heroSubtitulo": "Red de Economía Circular (REDEC) · CETED, Universidad de La Habana",
+    "heroCtaPrincipal": "Conoce la Cátedra",
+    "heroCtaSecundario": "Suscríbete al boletín",
+    "queEsTitulo": "¿Qué es la Cátedra?",
+    "queEsTexto": "Contenido pendiente de confirmar con el equipo: misión, historia y vínculo formal con la Red de Cátedras UNESCO. Este es un texto de ejemplo.",
+    "impactoTitulo": "Nuestro impacto",
+    "noticiasTitulo": "Últimas noticias",
+    "eventosTitulo": "Próximos eventos",
+    "uneteTitulo": "Únete",
+    "uneteTexto": "Propón una colaboración o suscríbete a nuestro boletín mensual para enterarte de convocatorias y oportunidades."
+  },
+  "sobreNosotros": {
+    "titulo": "Sobre nosotros",
+    "texto": "Pendiente de texto oficial. Aquí se describirá la identidad de la Cátedra UNESCO dentro de la Red de Economía Circular (REDEC), el CETED y la Universidad de La Habana."
+  },
+  "equipo": {
+    "titulo": "Equipo de trabajo",
+    "texto": "Listado por grupos de trabajo — pendiente de datos reales del equipo."
+  },
+  "publicaciones": {
+    "titulo": "Publicaciones",
+    "texto": "Artículos científicos y otras publicaciones de la Cátedra."
+  },
+  "blog": {
+    "titulo": "Blog",
+    "texto": "Noticias y convocatorias de la Cátedra."
+  },
+  "eventos": {
+    "titulo": "Eventos",
+    "texto": "Agenda de eventos, jornadas y actividades."
+  },
+  "impacto": {
+    "titulo": "Impacto",
+    "texto": "Indicadores de rendición de cuentas ante UNESCO: publicaciones, alumnos formados, residuos evitados y proyectos ejecutados.",
+    "publicaciones": "Publicaciones",
+    "alumnosFormados": "Alumnos formados",
+    "residuosEvitados": "Toneladas de residuos evitadas",
+    "proyectosEjecutados": "Proyectos ejecutados"
+  },
+  "certificados": {
+    "titulo": "Certificados",
+    "texto": "Listado público para verificar certificados emitidos a ponentes, patrocinadores y ganadores de concursos.",
+    "buscarPlaceholder": "Buscar por código de verificación"
+  },
+  "glosario": {
+    "titulo": "Glosario",
+    "texto": "Conceptos clave de la Economía Circular, con videos cortos explicativos."
+  },
+  "retos": {
+    "titulo": "Retos Circulares Mensuales",
+    "texto": "Desafíos mensuales abiertos al público; las mejores propuestas se publican en Proyectos."
+  },
+  "colaborar": {
+    "titulo": "Propuesta de colaboración",
+    "texto": "Envíanos tu propuesta, con documentos adjuntos si lo necesitas.",
+    "campoNombre": "Nombre",
+    "campoEmail": "Correo",
+    "campoDescripcion": "Describe tu propuesta",
+    "campoArchivo": "Adjuntar archivo (opcional)",
+    "enviar": "Enviar propuesta",
+    "notaArchivo": "El almacenamiento de adjuntos está pendiente de definir."
+  },
+  "contacto": {
+    "titulo": "Contacto",
+    "texto": "Escríbenos y selecciona el asunto de tu mensaje.",
+    "campoNombre": "Nombre",
+    "campoEmail": "Correo",
+    "campoAsunto": "Asunto",
+    "opcionGeneral": "Consulta general",
+    "opcionColaboracion": "Colaboración",
+    "opcionPrensa": "Prensa",
+    "opcionOtro": "Otro",
+    "campoMensaje": "Mensaje",
+    "enviar": "Enviar mensaje",
+    "exito": "Mensaje enviado. Gracias por escribirnos.",
+    "error": "No se pudo enviar el mensaje, inténtalo de nuevo."
+  },
+  "newsletter": {
+    "titulo": "Boletín mensual",
+    "texto": "Recibe noticias y convocatorias de la Cátedra una vez al mes.",
+    "campoEmail": "Tu correo",
+    "suscribir": "Suscribirme",
+    "exito": "¡Listo! Ya estás suscrito.",
+    "error": "No se pudo completar la suscripción."
+  },
+  "privacidad": {
+    "titulo": "Gobernanza ética de datos",
+    "intro": "Esta página explica qué datos recogemos, para qué los usamos y cómo se protegen. Texto pendiente de validación legal/institucional.",
+    "queDatos": "Qué datos recogemos",
+    "queDatosTexto": "Datos de contacto (nombre, correo, mensaje), suscripción al boletín (correo) y, para miembros, datos de cuenta.",
+    "paraQue": "Para qué se usan",
+    "paraQueTexto": "Para responder consultas, enviar el boletín y gestionar el acceso de miembros a notificaciones de oportunidades.",
+    "conQuien": "Con quién se comparten",
+    "conQuienTexto": "Pendiente de confirmar: posible intercambio con UNESCO y universidades socias para fines de rendición de cuentas.",
+    "proteccion": "Cómo se protegen",
+    "proteccionTexto": "Acceso restringido por rol (admin/editor/miembro) y almacenamiento en infraestructura institucional.",
+    "derechos": "Tus derechos",
+    "derechosTexto": "Puedes solicitar acceso, corrección o eliminación de tus datos escribiéndonos por el formulario de contacto."
+  },
+  "miembros": {
+    "titulo": "Área de miembros",
+    "texto": "El inicio de sesión para miembros de la Cátedra está pendiente de implementar. Aquí se mostrarán notificaciones de nuevas oportunidades."
+  },
+  "footer": {
+    "redesSociales": "Redes sociales",
+    "enlaces": "Enlaces de interés",
+    "institucion": "CETED, Universidad de La Habana"
+  }
+}

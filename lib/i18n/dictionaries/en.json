@@ -1,0 +1,131 @@
+{
+  "nav": {
+    "inicio": "Home",
+    "sobreNosotros": "About",
+    "equipo": "Team",
+    "publicaciones": "Publications",
+    "blog": "Blog",
+    "eventos": "Events",
+    "impacto": "Impact",
+    "certificados": "Certificates",
+    "glosario": "Glossary",
+    "retos": "Challenges",
+    "colaborar": "Collaborate",
+    "contacto": "Contact",
+    "miembros": "Members"
+  },
+  "dataSaver": {
+    "label": "Low-data mode",
+    "activo": "Low-data mode enabled: images and videos reduced."
+  },
+  "home": {
+    "heroTitulo": "UNESCO Chair on Circular Economy",
+    "heroSubtitulo": "Circular Economy Network (REDEC) · CETED, University of Havana",
+    "heroCtaPrincipal": "Learn about the Chair",
+    "heroCtaSecundario": "Subscribe to the newsletter",
+    "queEsTitulo": "What is the Chair?",
+    "queEsTexto": "Content pending confirmation from the team: mission, history and formal link with the UNESCO Chairs Network. This is placeholder text.",
+    "impactoTitulo": "Our impact",
+    "noticiasTitulo": "Latest news",
+    "eventosTitulo": "Upcoming events",
+    "uneteTitulo": "Join us",
+    "uneteTexto": "Propose a collaboration or subscribe to our monthly newsletter to hear about calls and opportunities."
+  },
+  "sobreNosotros": {
+    "titulo": "About",
+    "texto": "Official text pending. This page will describe the identity of the UNESCO Chair within the Circular Economy Network (REDEC), CETED and the University of Havana."
+  },
+  "equipo": {
+    "titulo": "Team",
+    "texto": "Listed by working groups — pending real team data."
+  },
+  "publicaciones": {
+    "titulo": "Publications",
+    "texto": "Scientific articles and other publications from the Chair."
+  },
+  "blog": {
+    "titulo": "Blog",
+    "texto": "News and calls from the Chair."
+  },
+  "eventos": {
+    "titulo": "Events",
+    "texto": "Agenda of events, conferences and activities."
+  },
+  "impacto": {
+    "titulo": "Impact",
+    "texto": "Accountability indicators for UNESCO: publications, trained students, waste avoided and executed projects.",
+    "publicaciones": "Publications",
+    "alumnosFormados": "Trained students",
+    "residuosEvitados": "Tons of waste avoided",
+    "proyectosEjecutados": "Executed projects"
+  },
+  "certificados": {
+    "titulo": "Certificates",
+    "texto": "Public directory to verify certificates issued to speakers, sponsors and contest winners.",
+    "buscarPlaceholder": "Search by verification code"
+  },
+  "glosario": {
+    "titulo": "Glossary",
+    "texto": "Key Circular Economy concepts, with short explainer videos."
+  },
+  "retos": {
+    "titulo": "Monthly Circular Challenges",
+    "texto": "Monthly challenges open to the public; the best proposals are published in Projects."
+  },
+  "colaborar": {
+    "titulo": "Collaboration proposal",
+    "texto": "Send us your proposal, with attachments if needed.",
+    "campoNombre": "Name",
+    "campoEmail": "Email",
+    "campoDescripcion": "Describe your proposal",
+    "campoArchivo": "Attach file (optional)",
+    "enviar": "Send proposal",
+    "notaArchivo": "Attachment storage is still to be defined."
+  },
+  "contacto": {
+    "titulo": "Contact",
+    "texto": "Write to us and select the subject of your message.",
+    "campoNombre": "Name",
+    "campoEmail": "Email",
+    "campoAsunto": "Subject",
+    "opcionGeneral": "General inquiry",
+    "opcionColaboracion": "Collaboration",
+    "opcionPrensa": "Press",
+    "opcionOtro": "Other",
+    "campoMensaje": "Message",
+    "enviar": "Send message",
+    "exito": "Message sent. Thanks for writing to us.",
+    "error": "The message could not be sent, please try again."
+  },
+  "newsletter": {
+    "titulo": "Monthly newsletter",
+    "texto": "Get news and calls from the Chair once a month.",
+    "campoEmail": "Your email",
+    "suscribir": "Subscribe",
+    "exito": "Done! You're subscribed.",
+    "error": "Subscription could not be completed."
+  },
+  "privacidad": {
+    "titulo": "Ethical data governance",
+    "intro": "This page explains what data we collect, what we use it for and how it is protected. Text pending legal/institutional validation.",
+    "queDatos": "What data we collect",
+    "queDatosTexto": "Contact data (name, email, message), newsletter subscription (email) and, for members, account data.",
+    "paraQue": "What it is used for",
+    "paraQueTexto": "To answer inquiries, send the newsletter and manage member access to opportunity notifications.",
+    "conQuien": "Who we share it with",
+    "conQuienTexto": "Pending confirmation: possible sharing with UNESCO and partner universities for accountability purposes.",
+    "proteccion": "How it is protected",
+    "proteccionTexto": "Role-based access (admin/editor/member) and storage on institutional infrastructure.",
+    "derechos": "Your rights",
+    "derechosTexto": "You can request access, correction or deletion of your data via the contact form."
+  },
+  "miembros": {
+    "titulo": "Members area",
+    "texto": "Login for Chair members is still to be implemented. This page will show notifications of new opportunities."
+  },
+  "footer": {
+    "redesSociales": "Social media",
+    "enlaces": "Related links",
+    "institucion": "CETED, University of Havana"
+  }
+}

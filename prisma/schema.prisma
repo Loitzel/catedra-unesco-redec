@@ -1,0 +1,117 @@
+// Esquema de base de datos del sitio de la Cátedra UNESCO / REDEC.
+// Cubre las secciones del mapa del sitio acordado en la fase de requisitos:
+// equipo (con roles), publicaciones, blog/noticias, eventos, impacto,
+// certificados verificables, glosario, retos circulares, colaboración,
+// contacto y newsletter.
+//
+// Pendiente de confirmar por el equipo antes de producción:
+// - mapa del sitio y roles definitivos (esto es un borrador de partida)
+// - si habrá autenticación real de miembros (por ahora el rol vive en el
+//   modelo Usuario pero no hay login implementado)
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Usuario {
+  id        Int      @id @default(autoincrement())
+  nombre    String
+  email     String   @unique
+  rol       String   @default("miembro") // admin | editor | miembro
+  grupo     String? // equipo de trabajo al que pertenece (sección /equipo)
+  createdAt DateTime @default(now())
+}
+
+model Publicacion {
+  id        Int      @id @default(autoincrement())
+  titulo    String
+  resumen   String?
+  autores   String?
+  enlace    String? // DOI o URL externa al artículo completo
+  fecha     String?
+  createdAt DateTime @default(now())
+}
+
+model Noticia {
+  id        Int      @id @default(autoincrement())
+  titulo    String
+  contenido String
+  tipo      String   @default("noticia") // noticia | convocatoria
+  autor     String?
+  fecha     String?
+  createdAt DateTime @default(now())
+}
+
+model Evento {
+  id          Int      @id @default(autoincrement())
+  titulo      String
+  descripcion String?
+  lugar       String?
+  fecha       String?
+  cupos       Int?
+  createdAt   DateTime @default(now())
+}
+
+model IndicadorImpacto {
+  id        Int      @id @default(autoincrement())
+  tipo      String // publicaciones | alumnos_formados | residuos_evitados_ton | proyectos_ejecutados
+  valor     Float
+  periodo   String? // ej. "2026"
+  createdAt DateTime @default(now())
+}
+
+model Certificado {
+  id            Int      @id @default(autoincrement())
+  nombreTitular String
+  organizacion  String?
+  motivo        String? // ponente | patrocinador | ganador_concurso | otro
+  codigo        String   @unique // código público de verificación
+  fechaEmision  String?
+  createdAt     DateTime @default(now())
+}
+
+model GlosarioItem {
+  id         Int      @id @default(autoincrement())
+  termino    String
+  definicion String
+  videoUrl   String?
+  createdAt  DateTime @default(now())
+}
+
+model Reto {
+  id          Int      @id @default(autoincrement())
+  titulo      String
+  descripcion String
+  mes         String?
+  ganador     String?
+  createdAt   DateTime @default(now())
+}
+
+model PropuestaColaboracion {
+  id          Int      @id @default(autoincrement())
+  nombre      String
+  email       String
+  descripcion String
+  archivoUrl  String? // pendiente: definir dónde se almacenan los adjuntos
+  createdAt   DateTime @default(now())
+}
+
+model MensajeContacto {
+  id        Int      @id @default(autoincrement())
+  nombre    String
+  email     String
+  asunto    String // general | colaboracion | prensa | otro
+  mensaje   String
+  createdAt DateTime @default(now())
+}
+
+model SuscripcionNewsletter {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  createdAt DateTime @default(now())
+}

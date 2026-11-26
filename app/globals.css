@@ -1,0 +1,184 @@
+/* Mobile-first: estilos base pensados para pantallas pequeñas primero. */
+:root {
+  --color-fondo: #ffffff;
+  --color-texto: #1a2e22;
+  --color-primario: #1f7a4d;
+  --color-primario-oscuro: #15532f;
+  --color-borde: #d8e6dd;
+  --espaciado: 1rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  color: var(--color-texto);
+  background: var(--color-fondo);
+  line-height: 1.5;
+}
+
+a {
+  color: var(--color-primario-oscuro);
+}
+
+.contenedor {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 var(--espaciado);
+}
+
+header.sitio {
+  border-bottom: 1px solid var(--color-borde);
+  padding: 0.75rem 0;
+}
+
+header.sitio .barra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+header.sitio nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.9rem;
+  font-size: 0.95rem;
+}
+
+header.sitio .controles {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.marca {
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--color-primario-oscuro);
+}
+
+button.boton,
+a.boton {
+  display: inline-block;
+  background: var(--color-primario);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 0.5rem 0.9rem;
+  font-size: 0.9rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+button.boton.secundario,
+a.boton.secundario {
+  background: transparent;
+  color: var(--color-primario-oscuro);
+  border: 1px solid var(--color-primario);
+}
+
+section {
+  padding: 2rem 0;
+}
+
+section + section {
+  border-top: 1px solid var(--color-borde);
+}
+
+.grid-tarjetas {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 640px) {
+  .grid-tarjetas {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 960px) {
+  .grid-tarjetas {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.tarjeta {
+  border: 1px solid var(--color-borde);
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+.indicadores {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  text-align: center;
+}
+
+@media (min-width: 640px) {
+  .indicadores {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.indicador-valor {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--color-primario);
+}
+
+form.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  max-width: 520px;
+}
+
+form.formulario label {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+form.formulario input,
+form.formulario select,
+form.formulario textarea {
+  padding: 0.5rem;
+  border: 1px solid var(--color-borde);
+  border-radius: 6px;
+  font: inherit;
+}
+
+footer.sitio {
+  border-top: 1px solid var(--color-borde);
+  padding: 2rem 0;
+  font-size: 0.9rem;
+  color: #4a5a50;
+}
+
+/* Modo bajo consumo de datos: oculta imágenes/video pesados y los sustituye
+   por un marcador de texto (clase aplicada vía cookie/estado en el header). */
+.modo-bajo-consumo img,
+.modo-bajo-consumo video,
+.modo-bajo-consumo iframe {
+  display: none;
+}
+
+.modo-bajo-consumo .marcador-media {
+  display: block;
+  border: 1px dashed var(--color-borde);
+  border-radius: 6px;
+  padding: 1rem;
+  text-align: center;
+  font-size: 0.85rem;
+  color: #4a5a50;
+}
+
+.marcador-media {
+  display: none;
+}

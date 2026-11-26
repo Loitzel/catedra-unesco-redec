@@ -1,0 +1,33 @@
+import { toLocale, type Locale } from "@/lib/i18n/config";
+import { getDictionary } from "@/lib/i18n/getDictionary";
+import { prisma } from "@/lib/prisma";
+
+export default async function Blog({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale: localeParam } = await params;
+  const locale = toLocale(localeParam);
+  const dict = getDictionary(locale);
+  const noticias = await prisma.noticia.findMany({ orderBy: { id: "desc" } });
+
+  return (
+    <section className="contenedor">
+      <h1>{dict.blog.titulo}</h1>
+      <p>{dict.blog.texto}</p>
+      <div className="grid-tarjetas">
+        {noticias.map((n) => (
+          <article key={n.id} className="tarjeta">
+            <span>{n.tipo}</span>
+            <h3>{n.titulo}</h3>
+            <p>{n.contenido}</p>
+            <p>
+              {n.autor} · {n.fecha}
+            </p>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
