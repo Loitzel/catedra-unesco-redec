@@ -84,12 +84,16 @@
   "colaborar": {
     "titulo": "Propuesta de colaboración",
     "texto": "Envíanos tu propuesta, con documentos adjuntos si lo necesitas.",
+    "campoTitulo": "Título de la propuesta",
     "campoNombre": "Nombre",
     "campoEmail": "Correo",
     "campoDescripcion": "Describe tu propuesta",
-    "campoArchivo": "Adjuntar archivo (opcional)",
+    "campoArchivo": "Adjuntar archivo (opcional, máx. 5MB)",
     "enviar": "Enviar propuesta",
-    "notaArchivo": "El almacenamiento de adjuntos está pendiente de definir."
+    "notaArchivo": "El adjunto se guarda en el servidor por ahora; la subida automática al Drive de la Cátedra está pendiente del enlace que compartirá el equipo.",
+    "exito": "Propuesta enviada. Gracias por escribirnos.",
+    "errorTamano": "El archivo supera los 5MB permitidos.",
+    "error": "No se pudo enviar la propuesta, inténtalo de nuevo."
   },
   "contacto": {
     "titulo": "Contacto",
@@ -148,6 +152,9 @@
   "panel": {
     "titulo": "Panel de contenido",
     "texto": "Publica noticias, eventos y publicaciones directamente en el sitio.",
+    "seccionIndicadoresPendientes": "Indicadores pendientes de actualizar",
+    "indicadoresPendientesTexto": "Estos eventos ya pasaron: recuerda actualizar el Google Sheet de indicadores de Impacto con sus datos.",
+    "sinIndicadoresPendientes": "No hay eventos vencidos pendientes de actualizar.",
     "seccionNoticias": "Noticias y convocatorias",
     "seccionEventos": "Eventos",
     "seccionPublicaciones": "Publicaciones",

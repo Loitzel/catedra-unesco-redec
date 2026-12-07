@@ -127,10 +127,11 @@ model Reto {
 
 model PropuestaColaboracion {
   id          Int      @id @default(autoincrement())
+  titulo      String   @default("")
   nombre      String
   email       String
   descripcion String
-  archivoUrl  String? // pendiente: definir dónde se almacenan los adjuntos
+  archivoUrl  String? // ruta local del adjunto (<=5MB); subida real a Drive pendiente (ver pregunta 9)
   createdAt   DateTime @default(now())
 }
 

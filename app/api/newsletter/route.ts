@@ -1,8 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { sincronizarSuscriptor } from "@/lib/mailerlite";
 
-// Guarda la suscripción en la base local. El envío real del boletín
-// mensual depende de elegir un proveedor de email (pendiente).
+// Guarda la suscripción en la base local y la sincroniza con MailerLite si
+// hay una API key configurada (ver lib/mailerlite.ts y pregunta 10). La base
+// local sigue siendo la fuente de verdad: un fallo de MailerLite no impide
+// guardar la suscripción.
 export async function POST(req: NextRequest) {
   let cuerpo: { email?: unknown };
   try {
@@ -22,6 +25,7 @@ export async function POST(req: NextRequest) {
       update: {},
       create: { email: String(email) },
     });
+    await sincronizarSuscriptor(String(email));
     return NextResponse.json({ data: registro }, { status: 201 });
   } catch {
     return NextResponse.json({ error: "no se pudo suscribir" }, { status: 500 });

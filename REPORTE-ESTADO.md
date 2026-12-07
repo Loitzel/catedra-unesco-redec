@@ -24,9 +24,10 @@ contenido real y diseño definitivo.
 
 ### Formularios públicos (guardan en la base de datos real)
 - Contacto, con selector de asunto
-- Propuesta de colaboración (el archivo adjunto solo registra el nombre por
-  ahora — ver sección de pendientes)
-- Suscripción a newsletter
+- Propuesta de colaboración, con título, descripción y **adjunto real** (hasta
+  5MB, guardado en el servidor) — ver nota sobre Drive en pendientes
+- Suscripción a newsletter, con sincronización automática a MailerLite si se
+  configura la clave de API (ver pendientes)
 
 ### Cuentas y permisos (probado de punta a punta)
 - **Login real** con contraseña (sin servicios externos de pago) y sesiones
@@ -63,6 +64,14 @@ contenido real y diseño definitivo.
   iniciada, y aparece como notificación real en el área de miembros
   (`/miembros`), con enlace directo a la publicación.
 
+### Aviso de indicadores pendientes (nuevo)
+- El panel de editor/admin muestra ahora una sección con los **eventos cuya
+  fecha ya pasó**, como recordatorio de actualizar el Google Sheet de
+  indicadores de Impacto. Por ahora es un aviso visual al entrar al panel, no
+  un correo automático (eso depende de tener ya un proveedor de email
+  funcionando). Alcance actual: solo eventos, porque "proyecto" y "formación"
+  todavía no existen como secciones/modelos propios en el sitio.
+
 ## 3. Qué NO está hecho todavía (a propósito, por falta de información o decisión)
 
 - **Contenido real**: todo el texto (descripción de la Cátedra, identidad
@@ -72,12 +81,12 @@ contenido real y diseño definitivo.
 - **Solo creación de contenido**, no edición ni borrado, desde la interfaz
 - **Registro de nuevos usuarios y recuperación de contraseña**: no existen;
   hoy las cuentas se crean manualmente
-- **Notificaciones de oportunidades**: la página existe pero el contenido es
-  un placeholder
-- **Adjuntos de colaboración**: no se guarda el archivo real, solo su nombre
-- **Newsletter real**: se guardan los correos, pero no hay envío de boletín
-  (falta elegir proveedor de email)
+- **Adjuntos de colaboración**: se guardan en el servidor (no en Google
+  Drive todavía) — falta el enlace/carpeta que dará el equipo
+- **Newsletter real**: la sincronización con MailerLite está lista en código
+  pero sin probar con una cuenta real (falta crear la cuenta y la API key)
 - **Indicadores de impacto**: se cargan a mano, sin conexión a Google Sheets
+  (el aviso de "actualízalos" ya existe para eventos vencidos, ver arriba)
 - **PWA / modo offline**: no implementado
 - **Optimización GEO**: no implementada
 - **Francés**: no traducido

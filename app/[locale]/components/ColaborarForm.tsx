@@ -3,30 +3,33 @@
 import { useState } from "react";
 import type { Dictionary } from "@/lib/i18n/getDictionary";
 
-// Nota: el campo de archivo se envía en esta versión solo como nombre de
-// archivo (texto); el almacenamiento real de adjuntos queda pendiente de
-// definir (ver dict.colaborar.notaArchivo y README).
+const TAMANO_MAXIMO = 5 * 1024 * 1024; // 5MB acordado con el equipo (pregunta 9)
+
+// El adjunto se sube y se guarda localmente en el servidor (ver
+// api/colaboracion/route.ts). La subida real al Google Drive de la Cátedra
+// queda pendiente del enlace/carpeta que el equipo todavía no ha compartido.
 export default function ColaborarForm({ dict }: { dict: Dictionary }) {
-  const [estado, setEstado] = useState<"idle" | "enviando" | "ok" | "error">("idle");
+  const [estado, setEstado] = useState<"idle" | "enviando" | "ok" | "error" | "archivoGrande">(
+    "idle",
+  );
 
   async function enviar(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const form = new FormData(e.currentTarget);
-    const archivo = form.get("archivo") as File | null;
+    const form = e.currentTarget;
+    const datos = new FormData(form);
+    const archivo = datos.get("archivo") as File | null;
+    if (archivo && archivo.size > TAMANO_MAXIMO) {
+      setEstado("archivoGrande");
+      return;
+    }
     setEstado("enviando");
     try {
       const res = await fetch("/api/colaboracion", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          nombre: form.get("nombre"),
-          email: form.get("email"),
-          descripcion: form.get("descripcion"),
-          archivoUrl: archivo && archivo.size > 0 ? archivo.name : null,
-        }),
+        body: datos,
       });
       setEstado(res.ok ? "ok" : "error");
-      if (res.ok) e.currentTarget.reset();
+      if (res.ok) form.reset();
     } catch {
       setEstado("error");
     }
@@ -34,6 +37,9 @@ export default function ColaborarForm({ dict }: { dict: Dictionary }) {
 
   return (
     <form className="formulario" onSubmit={enviar}>
+      <label htmlFor="colaborar-titulo">{dict.colaborar.campoTitulo}</label>
+      <input id="colaborar-titulo" name="titulo" required />
+
       <label htmlFor="colaborar-nombre">{dict.colaborar.campoNombre}</label>
       <input id="colaborar-nombre" name="nombre" required />
 
@@ -50,6 +56,9 @@ export default function ColaborarForm({ dict }: { dict: Dictionary }) {
       <button type="submit" className="boton" disabled={estado === "enviando"}>
         {dict.colaborar.enviar}
       </button>
+      {estado === "ok" && <p>{dict.colaborar.exito}</p>}
+      {estado === "archivoGrande" && <p>{dict.colaborar.errorTamano}</p>}
+      {estado === "error" && <p>{dict.colaborar.error}</p>}
     </form>
   );
 }

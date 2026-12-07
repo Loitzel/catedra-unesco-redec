@@ -1,6 +1,8 @@
 import { toLocale, type Locale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/getDictionary";
 import { requerirRol } from "@/lib/auth";
+import { prisma } from "@/lib/prisma";
+import { fechaYaPaso } from "@/lib/fechas";
 import NoticiaForm from "../../components/NoticiaForm";
 import EventoForm from "../../components/EventoForm";
 import PublicacionForm from "../../components/PublicacionForm";
@@ -28,10 +30,30 @@ export default async function Panel({
     );
   }
 
+  const ahora = new Date();
+  const eventos = await prisma.evento.findMany({ orderBy: { id: "desc" } });
+  const eventosVencidos = eventos.filter((e) => fechaYaPaso(e.fecha, ahora));
+
   return (
     <section className="contenedor">
       <h1>{dict.panel.titulo}</h1>
       <p>{dict.panel.texto}</p>
+
+      <h2>{dict.panel.seccionIndicadoresPendientes}</h2>
+      <p>{dict.panel.indicadoresPendientesTexto}</p>
+      <div className="tarjeta">
+        {eventosVencidos.length === 0 ? (
+          <p>{dict.panel.sinIndicadoresPendientes}</p>
+        ) : (
+          <ul>
+            {eventosVencidos.map((e) => (
+              <li key={e.id}>
+                {e.titulo} — {e.fecha}
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
 
       <h2>{dict.panel.seccionNoticias}</h2>
       <NoticiaForm dict={dict} />

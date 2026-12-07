@@ -84,12 +84,16 @@
   "colaborar": {
     "titulo": "Collaboration proposal",
     "texto": "Send us your proposal, with attachments if needed.",
+    "campoTitulo": "Proposal title",
     "campoNombre": "Name",
     "campoEmail": "Email",
     "campoDescripcion": "Describe your proposal",
-    "campoArchivo": "Attach file (optional)",
+    "campoArchivo": "Attach file (optional, max 5MB)",
     "enviar": "Send proposal",
-    "notaArchivo": "Attachment storage is still to be defined."
+    "notaArchivo": "The attachment is stored on the server for now; automatic upload to the Chair's Drive is pending the link the team will share.",
+    "exito": "Proposal sent. Thanks for writing to us.",
+    "errorTamano": "The file exceeds the 5MB limit.",
+    "error": "The proposal could not be sent, please try again."
   },
   "contacto": {
     "titulo": "Contact",
@@ -148,6 +152,9 @@
   "panel": {
     "titulo": "Content panel",
     "texto": "Publish news, events and publications directly on the site.",
+    "seccionIndicadoresPendientes": "Indicators pending update",
+    "indicadoresPendientesTexto": "These events already happened: remember to update the Impact indicators Google Sheet with their data.",
+    "sinIndicadoresPendientes": "No past-due events pending an update.",
     "seccionNoticias": "News and calls",
     "seccionEventos": "Events",
     "seccionPublicaciones": "Publications",
