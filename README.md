@@ -19,6 +19,7 @@ npm install
 cp .env.example .env       # IMPRESCINDIBLE: .env no está en el repo (.gitignore);
                             # sin este paso, prisma migrate falla con
                             # "Environment variable not found: DATABASE_URL"
+                            # MAILERLITE_API_KEY es opcional (ver sección Newsletter)
 npx prisma migrate dev     # crea db/custom.db y las tablas
 npx prisma db seed         # datos de ejemplo (usuarios, indicadores, 1 noticia)
 npm run dev                # http://localhost:3000 (redirige a /es o /en)
@@ -43,6 +44,19 @@ Con el servidor corriendo en `http://localhost:3000`:
      debe mostrar también la sección de Certificados
 5. **Certificados**: tras emitir uno como admin, busca su código en
    `/certificados` — debe aparecer en el buscador público
+6. **Notificaciones de oportunidades**: como editor/admin, publica una
+   noticia marcando "solo para miembros" — debe desaparecer de `/blog` sin
+   sesión y aparecer en `/miembros` con sesión iniciada
+7. **Certificados en lote**: como admin, en el panel sube un Excel/CSV con
+   columnas `nombre` y `categoria` (y una plantilla de imagen, opcional) —
+   debe generar una página en `/certificados/lotes/{id}` agrupada por
+   categoría, con cada nombre enlazando a su certificado verificable
+8. **Colaboración con adjunto**: envía el formulario de `/colaborar` con un
+   archivo — debe guardarse en `public/uploads/colaboraciones/` y quedar
+   accesible en la URL que devuelve la API
+9. **Aviso de indicadores**: publica un evento con una fecha ya pasada —
+   debe aparecer en `/miembros/panel`, sección "Indicadores pendientes de
+   actualizar"
 
 ## Qué incluye
 
@@ -60,9 +74,22 @@ Con el servidor corriendo en `http://localhost:3000`:
   `GlosarioItem`, `Reto`, `PropuestaColaboracion`, `MensajeContacto`,
   `SuscripcionNewsletter`.
 - **Formularios funcionales**: contacto (con selector de asunto), propuesta de
-  colaboración y suscripción a newsletter — guardan en la base de datos local.
-- **Página de Impacto** mostrando los indicadores cargados a mano.
+  colaboración (con adjunto real, ≤5MB, guardado en `public/uploads/`) y
+  suscripción a newsletter — guardan en la base de datos local.
+- **Notificaciones de oportunidades**: noticias/convocatorias marcables como
+  "solo para miembros" (`Noticia.soloMiembros`), ocultas en `/blog` sin
+  sesión y visibles en `/miembros` con enlace directo a la publicación.
+- **Certificados en lote**: el admin sube una plantilla + un Excel/CSV
+  (`POST /api/certificados/lote`, parseado con `xlsx`) y el sistema genera un
+  `Certificado` por fila, agrupados por `categoria` en una página pública
+  (`/certificados/lotes/{id}`) con tablas por sección y enlace a cada
+  certificado verificable individual.
+- **Página de Impacto** mostrando los indicadores cargados a mano, con aviso
+  en `/miembros/panel` de qué eventos ya vencidos faltan por reflejar ahí.
 - **Página de Certificados** con búsqueda por código de verificación.
+- **Newsletter con MailerLite opcional** (`lib/mailerlite.ts`): si se define
+  `MAILERLITE_API_KEY`, cada suscripción se sincroniza también ahí; sin la
+  clave, queda como no-op y la base local sigue siendo la fuente de verdad.
 - **Enlaces reales** extraídos del Linktree (`https://linktr.ee/CatedraUNESCORedec.Cuba`)
   en el footer.
 - **Gobernanza ética de datos** (`/privacidad`) con texto base, pendiente de
@@ -75,8 +102,8 @@ El campo `Usuario.rol` admite `admin | editor | miembro`. Ya hay **login real**
 y sesiones guardadas en la tabla `Sesion`, con cookie httpOnly (`lib/auth.ts`,
 `app/api/auth/login`, `app/api/auth/logout`). Con sesión activa, el header
 muestra el nombre y rol del usuario y un botón para cerrar sesión; `/miembros`
-pasa de mostrar el formulario de login a mostrar el espacio de notificaciones
-(hoy un placeholder, ver pendientes).
+pasa de mostrar el formulario de login a mostrar las notificaciones reales de
+oportunidades (noticias marcadas "solo para miembros", ver más abajo).
 
 **Credenciales de prueba (solo desarrollo local, creadas por `prisma/seed.js`
 — cambiar o eliminar antes de cualquier despliegue real):**
@@ -94,9 +121,9 @@ botones en el cliente:
 
 | Quién | Puede |
 |---|---|
-| **admin** | Todo lo de editor, + emitir certificados (`POST /api/certificados` — código de verificación generado por el servidor, nunca por quien lo emite) y `/miembros/usuarios`: ver todos los miembros y cambiar su rol (`PATCH /api/usuarios/{id}`) |
+| **admin** | Todo lo de editor, + emitir certificados individuales (`POST /api/certificados`) y en lote (`POST /api/certificados/lote`) — código de verificación generado por el servidor, nunca por quien lo emite — y `/miembros/usuarios`: ver todos los miembros y cambiar su rol (`PATCH /api/usuarios/{id}`) |
 | **editor** | `/miembros/panel`: publicar noticias/convocatorias, eventos, publicaciones, glosario y retos circulares (`POST /api/{noticias,eventos,publicaciones,glosario,retos}`) |
-| **miembro** | Solo `/miembros` (bienvenida + notificaciones, aún placeholder) |
+| **miembro** | Solo `/miembros` (bienvenida + notificaciones reales de oportunidades, noticias marcadas "solo miembros") |
 
 Probado con curl: un editor recibe `403` al intentar `PATCH /api/usuarios/{id}`
 aunque conozca la URL, y `/miembros/usuarios` le muestra "no autorizado" en
@@ -110,15 +137,20 @@ la interfaz (se crean por seed o Prisma Studio), ni recuperación de contraseña
 - Confirmación/ajuste del mapa del sitio y los roles
 - Texto oficial de identidad institucional y descripción de la Cátedra
 - Datos reales del equipo, publicaciones y noticias
-- Notificaciones reales de oportunidades en `/miembros` (hoy es un placeholder)
 - Registro de nuevos usuarios y recuperación de contraseña
 - No hay edición ni borrado desde la interfaz para ningún tipo de contenido,
   solo creación (panel cubre las 7 interfaces del kit excepto Usuarios, que
-  se gestiona aparte en `/miembros/usuarios`)
-- Almacenamiento de adjuntos de "Propuesta de colaboración" (hoy solo se
-  guarda el nombre del archivo, no el archivo en sí)
-- Proveedor de email para el envío real del boletín mensual
-- Conexión automática a Google Sheets para `IndicadorImpacto`
+  se gestiona aparte en `/miembros/usuarios`), incluidas las tablas que
+  genera el módulo de certificados en lote
+- Posicionar el nombre con precisión sobre el diseño de la plantilla de
+  certificados (hoy solo se muestra la imagen subida, sin overlay)
+- Subir los adjuntos de "Propuesta de colaboración" a Google Drive (hoy se
+  guardan localmente en `public/uploads/colaboraciones/`) — falta el
+  enlace/carpeta que compartirá el equipo
+- Probar la sincronización con MailerLite con una cuenta y API key reales
+  (el código ya existe en `lib/mailerlite.ts`)
+- Conexión automática a Google Sheets para `IndicadorImpacto`, y envío por
+  correo del aviso de indicadores vencidos (hoy solo es visual en el panel)
 - PWA offline / instalable
 - Optimización GEO (estructurar contenido para IAs generativas)
 - Traducción al francés
