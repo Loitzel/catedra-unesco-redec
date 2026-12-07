@@ -47,6 +47,21 @@ contenido real y diseño definitivo.
   residuos evitados, proyectos) — hoy con datos de ejemplo, cargados a mano
 - Certificados tiene un buscador público por código de verificación,
   funcionando con certificados reales emitidos desde el panel de admin
+- **Certificados en lote (nuevo)**: el admin sube un Excel/CSV (columnas
+  `nombre`, `categoria` y las que se quieran) y, opcionalmente, una imagen de
+  plantilla, y el sistema genera un certificado individual por fila. Se
+  arma automáticamente una página pública por evento (`/certificados/lotes`)
+  agrupada por categoría (Ponentes, Patrocinadores, etc.) en tablas, con el
+  nombre enlazado al certificado verificable. Pendiente para una próxima
+  iteración: posicionar el nombre con precisión sobre el diseño de la
+  plantilla (hoy solo se muestra la imagen de la plantilla, sin overlay) y
+  la edición de las tablas ya generadas.
+
+### Notificaciones de oportunidades (nuevo)
+- Un editor puede marcar una noticia/convocatoria del blog como "solo para
+  miembros". Esa noticia queda oculta en `/blog` para quien no tiene sesión
+  iniciada, y aparece como notificación real en el área de miembros
+  (`/miembros`), con enlace directo a la publicación.
 
 ## 3. Qué NO está hecho todavía (a propósito, por falta de información o decisión)
 

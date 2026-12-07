@@ -45,7 +45,8 @@
   },
   "blog": {
     "titulo": "Blog",
-    "texto": "News and calls from the Chair."
+    "texto": "News and calls from the Chair.",
+    "etiquetaSoloMiembros": "Members only"
   },
   "eventos": {
     "titulo": "Events",
@@ -62,7 +63,15 @@
   "certificados": {
     "titulo": "Certificates",
     "texto": "Public directory to verify certificates issued to speakers, sponsors and contest winners.",
-    "buscarPlaceholder": "Search by verification code"
+    "buscarPlaceholder": "Search by verification code",
+    "verLotes": "View certificates by event",
+    "lotesTitulo": "Certificates by event",
+    "lotesTexto": "Batches of certificates issued for each event or initiative.",
+    "sinLotes": "No batch of certificates has been issued yet.",
+    "loteNoEncontrado": "This batch of certificates could not be found.",
+    "categoriaSinAsignar": "Uncategorized",
+    "columnaNombre": "Name",
+    "verCertificado": "View certificate"
   },
   "glosario": {
     "titulo": "Glossary",
@@ -157,6 +166,7 @@
     "campoAutores": "Authors",
     "campoEnlace": "Link (DOI or URL)",
     "campoFecha": "Date (optional)",
+    "campoSoloMiembros": "Members only (opportunity notification, hidden from the public blog)",
     "campoNombreTitular": "Recipient name",
     "campoOrganizacion": "Organization (optional)",
     "campoMotivo": "Reason",
@@ -166,6 +176,16 @@
     "opcionOtroMotivo": "Other",
     "campoFechaEmision": "Issue date",
     "codigoGenerado": "Generated verification code",
+    "seccionCertificadosLote": "Batch certificates (admin only)",
+    "loteTexto": "Upload the template design (image) and an Excel/CSV file with a \"nombre\" column and, optionally, \"categoria\" (speakers, sponsors, winners, organizing committee, etc.). One certificate is generated per row. Any other columns are shown in the public table.",
+    "campoTituloLote": "Event/initiative title",
+    "campoDescripcionLote": "Description",
+    "campoPlantilla": "Template design (image, optional for now)",
+    "campoExcel": "Data file (Excel or CSV)",
+    "procesar": "Process",
+    "procesando": "Processing…",
+    "loteExito": "Batch created: {creados} certificates generated.",
+    "verLote": "View the batch's public page",
     "campoTermino": "Term",
     "campoDefinicion": "Definition",
     "campoVideoUrl": "Video URL (optional)",

@@ -6,3 +6,6 @@ db/
 .env
 next-env.d.ts
 dev-server.log
+public/uploads/*
+!public/uploads/.gitkeep
+tsconfig.tsbuildinfo

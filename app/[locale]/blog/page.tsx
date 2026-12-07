@@ -1,6 +1,7 @@
 import { toLocale, type Locale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/getDictionary";
 import { prisma } from "@/lib/prisma";
+import { usuarioActual } from "@/lib/auth";
 
 export default async function Blog({
   params,
@@ -10,7 +11,13 @@ export default async function Blog({
   const { locale: localeParam } = await params;
   const locale = toLocale(localeParam);
   const dict = getDictionary(locale);
-  const noticias = await prisma.noticia.findMany({ orderBy: { id: "desc" } });
+  const usuario = await usuarioActual();
+  // Las noticias "solo miembros" (notificaciones de oportunidades) quedan
+  // ocultas en el blog público para quien no tiene sesión iniciada.
+  const noticias = await prisma.noticia.findMany({
+    where: usuario ? {} : { soloMiembros: false },
+    orderBy: { id: "desc" },
+  });
 
   return (
     <section className="contenedor">
@@ -18,8 +25,9 @@ export default async function Blog({
       <p>{dict.blog.texto}</p>
       <div className="grid-tarjetas">
         {noticias.map((n) => (
-          <article key={n.id} className="tarjeta">
+          <article key={n.id} id={`noticia-${n.id}`} className="tarjeta">
             <span>{n.tipo}</span>
+            {n.soloMiembros && <span> · {dict.blog.etiquetaSoloMiembros}</span>}
             <h3>{n.titulo}</h3>
             <p>{n.contenido}</p>
             <p>

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { toLocale, type Locale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/getDictionary";
 import { usuarioActual } from "@/lib/auth";
+import { prisma } from "@/lib/prisma";
 import LoginForm from "../components/LoginForm";
 
 export default async function Miembros({
@@ -14,6 +15,13 @@ export default async function Miembros({
   const dict = getDictionary(locale);
   const usuario = await usuarioActual();
   const base = `/${locale}/miembros`;
+  const notificaciones = usuario
+    ? await prisma.noticia.findMany({
+        where: { soloMiembros: true },
+        orderBy: { id: "desc" },
+        take: 10,
+      })
+    : [];
 
   return (
     <section className="contenedor">
@@ -25,7 +33,18 @@ export default async function Miembros({
             {usuario.rol}
           </p>
           <div className="tarjeta">
-            <p>{dict.miembros.sinNotificaciones}</p>
+            {notificaciones.length === 0 ? (
+              <p>{dict.miembros.sinNotificaciones}</p>
+            ) : (
+              <ul>
+                {notificaciones.map((n) => (
+                  <li key={n.id}>
+                    <Link href={`/${locale}/blog#noticia-${n.id}`}>{n.titulo}</Link>{" "}
+                    {n.autor && <span>— {n.autor}</span>}
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
           <p>
             {(usuario.rol === "admin" || usuario.rol === "editor") && (

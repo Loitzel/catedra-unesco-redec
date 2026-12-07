@@ -5,6 +5,7 @@ import NoticiaForm from "../../components/NoticiaForm";
 import EventoForm from "../../components/EventoForm";
 import PublicacionForm from "../../components/PublicacionForm";
 import CertificadoForm from "../../components/CertificadoForm";
+import CertificadoLoteForm from "../../components/CertificadoLoteForm";
 import GlosarioForm from "../../components/GlosarioForm";
 import RetoForm from "../../components/RetoForm";
 
@@ -51,6 +52,9 @@ export default async function Panel({
         <>
           <h2>{dict.panel.seccionCertificados}</h2>
           <CertificadoForm dict={dict} />
+
+          <h2>{dict.panel.seccionCertificadosLote}</h2>
+          <CertificadoLoteForm dict={dict} />
         </>
       )}
     </section>

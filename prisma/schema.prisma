@@ -51,13 +51,14 @@ model Publicacion {
 }
 
 model Noticia {
-  id        Int      @id @default(autoincrement())
-  titulo    String
-  contenido String
-  tipo      String   @default("noticia") // noticia | convocatoria
-  autor     String?
-  fecha     String?
-  createdAt DateTime @default(now())
+  id           Int      @id @default(autoincrement())
+  titulo       String
+  contenido    String
+  tipo         String   @default("noticia") // noticia | convocatoria
+  autor        String?
+  fecha        String?
+  soloMiembros Boolean  @default(false) // true = notificación de oportunidad solo visible en /miembros, oculta en /blog público
+  createdAt    DateTime @default(now())
 }
 
 model Evento {
@@ -79,13 +80,32 @@ model IndicadorImpacto {
 }
 
 model Certificado {
-  id            Int      @id @default(autoincrement())
+  id            Int              @id @default(autoincrement())
   nombreTitular String
   organizacion  String?
   motivo        String? // ponente | patrocinador | ganador_concurso | otro
-  codigo        String   @unique // código público de verificación
+  codigo        String           @unique // código público de verificación
   fechaEmision  String?
-  createdAt     DateTime @default(now())
+  categoria     String? // columna del Excel del lote: ponentes | patrocinadores | ganadores | comite_organizador | etc.
+  datosExtra    String? // JSON con columnas adicionales del Excel del lote, solo para mostrar en la tabla pública
+  loteId        Int?
+  lote          LoteCertificados? @relation(fields: [loteId], references: [id], onDelete: SetNull)
+  createdAt     DateTime         @default(now())
+}
+
+// Emisión en lote de certificados a partir de una plantilla de diseño + un
+// Excel/CSV con los datos (acordado con el equipo el 2026-12-02, pregunta 8).
+// Genera un Certificado por fila y una página pública que agrupa por
+// categoría. El overlay del nombre sobre la plantilla es un placeholder
+// simple en esta primera versión — falta posicionar los campos con
+// precisión sobre el diseño.
+model LoteCertificados {
+  id            Int           @id @default(autoincrement())
+  titulo        String // describe el evento/iniciativa para el que se emite
+  descripcion   String?
+  plantillaUrl  String? // ruta pública de la imagen de diseño subida
+  createdAt     DateTime      @default(now())
+  certificados  Certificado[]
 }
 
 model GlosarioItem {

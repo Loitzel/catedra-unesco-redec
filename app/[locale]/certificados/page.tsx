@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { toLocale, type Locale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/getDictionary";
 import { prisma } from "@/lib/prisma";
@@ -22,6 +23,11 @@ export default async function Certificados({
     <section className="contenedor">
       <h1>{dict.certificados.titulo}</h1>
       <p>{dict.certificados.texto}</p>
+      <p>
+        <Link href={`/${locale}/certificados/lotes`} className="boton secundario">
+          {dict.certificados.verLotes}
+        </Link>
+      </p>
       <form method="get" className="formulario" style={{ flexDirection: "row" }}>
         <input
           type="text"

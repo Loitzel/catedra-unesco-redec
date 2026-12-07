@@ -45,7 +45,8 @@
   },
   "blog": {
     "titulo": "Blog",
-    "texto": "Noticias y convocatorias de la Cátedra."
+    "texto": "Noticias y convocatorias de la Cátedra.",
+    "etiquetaSoloMiembros": "Solo miembros"
   },
   "eventos": {
     "titulo": "Eventos",
@@ -62,7 +63,15 @@
   "certificados": {
     "titulo": "Certificados",
     "texto": "Listado público para verificar certificados emitidos a ponentes, patrocinadores y ganadores de concursos.",
-    "buscarPlaceholder": "Buscar por código de verificación"
+    "buscarPlaceholder": "Buscar por código de verificación",
+    "verLotes": "Ver certificados por evento",
+    "lotesTitulo": "Certificados por evento",
+    "lotesTexto": "Lotes de certificados emitidos para cada evento o iniciativa.",
+    "sinLotes": "Todavía no se ha emitido ningún lote de certificados.",
+    "loteNoEncontrado": "No se encontró este lote de certificados.",
+    "categoriaSinAsignar": "Sin categoría",
+    "columnaNombre": "Nombre",
+    "verCertificado": "Ver certificado"
   },
   "glosario": {
     "titulo": "Glosario",
@@ -157,6 +166,7 @@
     "campoAutores": "Autores",
     "campoEnlace": "Enlace (DOI o URL)",
     "campoFecha": "Fecha (opcional)",
+    "campoSoloMiembros": "Solo para miembros (notificación de oportunidad, no aparece en el blog público)",
     "campoNombreTitular": "Nombre del titular",
     "campoOrganizacion": "Organización (opcional)",
     "campoMotivo": "Motivo",
@@ -166,6 +176,16 @@
     "opcionOtroMotivo": "Otro",
     "campoFechaEmision": "Fecha de emisión",
     "codigoGenerado": "Código de verificación generado",
+    "seccionCertificadosLote": "Certificados en lote (solo admin)",
+    "loteTexto": "Sube el diseño de la plantilla (imagen) y un Excel/CSV con una columna \"nombre\" y, opcionalmente, \"categoria\" (ponentes, patrocinadores, ganadores, comité organizador, etc.). Se genera un certificado por fila. El resto de columnas se muestra en la tabla pública.",
+    "campoTituloLote": "Título del evento/iniciativa",
+    "campoDescripcionLote": "Descripción",
+    "campoPlantilla": "Plantilla de diseño (imagen, opcional por ahora)",
+    "campoExcel": "Archivo de datos (Excel o CSV)",
+    "procesar": "Procesar",
+    "procesando": "Procesando…",
+    "loteExito": "Lote creado: {creados} certificados generados.",
+    "verLote": "Ver página pública del lote",
     "campoTermino": "Término",
     "campoDefinicion": "Definición",
     "campoVideoUrl": "URL del video (opcional)",

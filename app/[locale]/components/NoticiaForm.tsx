@@ -20,6 +20,7 @@ export default function NoticiaForm({ dict }: { dict: Dictionary }) {
         tipo: form.get("tipo"),
         contenido: form.get("contenido"),
         fecha: form.get("fecha"),
+        soloMiembros: form.get("soloMiembros") === "on",
       }),
     });
     if (res.ok) {
@@ -47,6 +48,11 @@ export default function NoticiaForm({ dict }: { dict: Dictionary }) {
 
       <label htmlFor="panel-fecha">{dict.panel.campoFecha}</label>
       <input id="panel-fecha" name="fecha" placeholder="2026-11" />
+
+      <label htmlFor="panel-solo-miembros" style={{ flexDirection: "row", display: "flex", gap: "0.5rem", alignItems: "center" }}>
+        <input type="checkbox" id="panel-solo-miembros" name="soloMiembros" />
+        {dict.panel.campoSoloMiembros}
+      </label>
 
       <button type="submit" className="boton" disabled={estado === "enviando"}>
         {dict.panel.publicar}

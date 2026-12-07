@@ -15,6 +15,7 @@ export async function POST(req: NextRequest) {
     contenido?: unknown;
     tipo?: unknown;
     fecha?: unknown;
+    soloMiembros?: unknown;
   };
   try {
     cuerpo = await req.json();
@@ -22,7 +23,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "JSON inválido" }, { status: 400 });
   }
 
-  const { titulo, contenido, tipo, fecha } = cuerpo;
+  const { titulo, contenido, tipo, fecha, soloMiembros } = cuerpo;
   if (!titulo || !contenido) {
     return NextResponse.json({ error: "faltan campos" }, { status: 400 });
   }
@@ -35,6 +36,7 @@ export async function POST(req: NextRequest) {
         tipo: tipo === "convocatoria" ? "convocatoria" : "noticia",
         autor: usuario.nombre,
         fecha: fecha ? String(fecha) : null,
+        soloMiembros: Boolean(soloMiembros),
       },
     });
     return NextResponse.json({ data: registro }, { status: 201 });
